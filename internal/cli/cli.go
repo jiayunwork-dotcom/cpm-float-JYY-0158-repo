@@ -108,13 +108,13 @@ func RunPlan(args []string, stdout, stderr io.Writer) int {
 	plan, err := network.Plan(in)
 	if err != nil {
 		fmt.Fprintf(stderr, "error: %v\n", err)
-	} else {
-		fmt.Fprint(stdout, plan.FormatTable())
-		fmt.Fprintf(stdout, "project_duration %.2f\n", plan.MaxDuration())
-		fmt.Fprintf(stdout, "critical_path    %s\n", joinPath(plan.PathActivities))
-		if hasTarget {
-			fmt.Fprintf(stdout, "completion       n/a (deterministic)\n")
-		}
+		return 1
+	}
+	fmt.Fprint(stdout, plan.FormatTable())
+	fmt.Fprintf(stdout, "project_duration %.2f\n", plan.MaxDuration())
+	fmt.Fprintf(stdout, "critical_path    %s\n", joinPath(plan.PathActivities))
+	if hasTarget {
+		fmt.Fprintf(stdout, "completion       n/a (deterministic)\n")
 	}
 	return 0
 }
